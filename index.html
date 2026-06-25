@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Приглашение на свадьбу</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background-color: #e8e4dc; font-family: 'Montserrat', sans-serif; color: #5a5550; }
+        
+        .section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .card { background: #fcfbf8; padding: 40px; border: 1px solid #dcdad5; max-width: 450px; width: 100%; box-sizing: border-box; }
+        
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: #787068; margin: 0 0 10px 0; }
+        .date { font-size: 1.1rem; letter-spacing: 4px; color: #8a8580; margin-bottom: 30px; }
+        
+        .timer { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; }
+        .time-val { display: block; font-size: 1.6rem; font-weight: 600; color: #787068; }
+        
+        .btn { display: block; width: 100%; padding: 15px; border: 1px solid #787068; color: #787068; text-decoration: none; font-size: 0.8rem; letter-spacing: 3px; margin-top: 15px; box-sizing: border-box; }
+        .btn-main { background: #787068; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <section class="section">
+        <div class="card">
+            <h1>Азамат & Эльвира</h1>
+            <div class="date">18 июля 2026</div>
+            <div class="timer">
+                <div><span class="time-val" id="days">0</span>дней</div>
+                <div><span class="time-val" id="hours">0</span>часов</div>
+                <div><span class="time-val" id="mins">0</span>мин</div>
+            </div>
+            <a href="#info" style="color: #8a8580; font-size: 0.8rem;">Листать вниз ↓</a>
+        </div>
+    </section>
+
+    <section id="info" class="section">
+        <div class="card">
+            <p>Ждем вас в ресторане «Хванчкара»</p>
+            <strong style="font-size: 1.2rem; display: block; margin-bottom: 20px;">г. Балашиха, ул. Советская, д. 36</strong>
+            
+            <a href="https://yandex.ru/maps/?text=Балашиха+Советская+36+ресторан+Хванчкара" target="_blank" class="btn">МАРШРУТ</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScAM-3jcv4ljvZYdBEhWWKXGy7QGfvd4V4JeOzcOe_M98i3Bw/viewform?usp=sharing&ouid=116221585021118219584" target="_blank" class="btn btn-main">ПОДТВЕРДИТЬСЯ</a>
+        </div>
+    </section>
+
+    <script>
+        const deadline = new Date("July 18, 2026 00:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const t = deadline - now;
+            document.getElementById("days").innerText = Math.floor(t / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((t % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((t % (1000 * 60 * 60)) / (1000 * 60));
+        }, 1000);
+    </script>
+</body>
+</html>
